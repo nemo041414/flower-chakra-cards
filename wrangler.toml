@@ -1,6 +1,2 @@
 name = "flower-chakra-cards"
-compatibility_date = "2026-12-01"
-
-[assets]
-directory = "."
-not_found_handling = "single-page-application"
+compatibility_date = "2026-12-20"
