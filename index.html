@@ -66,6 +66,13 @@ nav .petals{position:absolute;top:-11px;left:0;right:0;height:12px;pointer-event
 nav button{background:none;border:none;color:var(--dim);font-size:16px;line-height:28px;font-weight:600;letter-spacing:.1em;white-space:nowrap;padding:12px 4px;text-align:center}nav button.on{color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--accent);color:var(--on-accent);padding:10px 22px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:20}.toast.show{opacity:1}
 @media (max-height:780px){.setup{padding-top:16px}header h1{margin-top:6px;font-size:24px;line-height:32px}.paisley{margin-top:7px}.controls{margin-top:10px;gap:9px}label{margin-bottom:3px}input[type=text]{padding:7px 12px}.counts{gap:9px}.count{padding:9px 14px}.presets{padding-top:2px}.big{padding:11px 16px}}
+
+.share-label{text-align:center;letter-spacing:.25em;text-indent:.25em;color:var(--gold);margin-top:22px;font-size:15px}
+.share{display:flex;gap:14px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.share button{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);background:transparent;cursor:pointer;padding:0;margin:0;transition:.2s}
+.share button:hover{background:rgba(201,162,39,.12)}
+.share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.share .fill{fill:currentColor;stroke:none}
 </style></head><body>
 <main>
 <section class="view on" id="v-draw">
@@ -98,8 +105,15 @@ nav button{background:none;border:none;color:var(--dim);font-size:16px;line-heig
 </div>
 <section id="stage"><div id="cards"></div><div class="actions"><button onclick="flipAll()">全部翻開</button><button onclick="draw()">重新抽卡</button></div></section>
 <section id="reading"><div class="paisley" aria-hidden="true"><svg width="34" height="18" viewBox="0 0 34 18"><path d="M17 1c4 4 6 7 6 10a6 6 0 1 1-12 0c0-3 2-6 6-10z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17" cy="12" r="1.8" fill="currentColor"/></svg></div><h2>牌義</h2><div id="reads"></div>
-<div class="actions">
-<button class="primary" onclick="saveRecord(true)">保存這次抽卡</button><button onclick="shareResult()">分享</button><button onclick="shareLINE()">LINE</button><button onclick="shareThreads()">Threads</button><button onclick="shareIG()">Instagram</button><button onclick="copyText(false)">複製文字</button><button onclick="copyText(true)">複製解讀</button>
+<div class="actions"><button class="primary" onclick="saveRecord(true)">保存這次抽卡</button></div>
+<div class="share-label">分享解讀</div>
+<div class="share">
+<button onclick="shareResult()" aria-label="系統分享" title="分享"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"/></svg></button>
+<button onclick="shareLINE()" aria-label="LINE 分享" title="LINE"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:27px;height:27px;stroke-width:2"><path d="M12 2.8C6.4 2.8 2 6.2 2 10.4c0 3.8 3.3 6.9 7.8 7.5.3 0 .7.2.8.5l.4 1.9c.1.4.4.5.7.3l3-2.7c2.6-1.1 4.3-3.1 4.3-5.5 0-4.2-4.4-7.6-8-7.6Z" transform="translate(1.2 0) scale(.9 1)"/><text x="12" y="12.8" text-anchor="middle" font-size="6.2" font-weight="800" fill="currentColor" stroke="none" font-family="Arial,sans-serif" letter-spacing="0">LINE</text></svg></button>
+<button onclick="shareThreads()" aria-label="Threads 分享" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M15.2 12c.1 1.8.8 2.7 2 2.7 1.5 0 2.6-1.4 2.6-3.6 0-4.1-3.4-7.1-7.8-7.1S4.2 7 4.2 11.6 7.4 20 12 20c2.2 0 4-.8 5.2-2.1"/></svg></button>
+<button onclick="shareIG()" aria-label="Instagram 分享" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.2" cy="6.8" r="1.1"/></svg></button>
+<button onclick="copyText(false)" aria-label="複製文字" title="複製文字"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" transform="translate(2 2)"/></svg></button>
+<button onclick="copyText(true)" aria-label="複製解讀" title="複製解讀"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v4h4M9.5 12h5M9.5 15.5h5"/></svg></button>
 </div></section>
 </section>
 <section class="view" id="v-gallery"><div class="pagehead"><h2>查卡圖鑑</h2><div class="paisley" aria-hidden="true"><svg width="34" height="18" viewBox="0 0 34 18"><path d="M17 1c4 4 6 7 6 10a6 6 0 1 1-12 0c0-3 2-6 6-10z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17" cy="12" r="1.8" fill="currentColor"/></svg></div></div><div class="controls"><label for="search">查卡</label><input type="text" id="search" placeholder="搜尋牌名、關鍵字、脈輪…" oninput="renderGallery()"></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
